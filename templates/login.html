@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="login-card">
+    <h1>EmprendeNica</h1>
+    <p>Catálogo sencillo para pequeños emprendedores.</p>
+    <form method="post">
+        <label>Usuario</label>
+        <input name="username" placeholder="admin" required>
+        <label>Contraseña</label>
+        <input type="password" name="password" placeholder="admin123" required>
+        <button type="submit">Iniciar sesión</button>
+    </form>
+    <div class="demo">
+        <b>Usuarios demo</b><br>
+        Administrador: admin / admin123<br>
+        Usuario: vendedor / 123456<br>
+        Auditor: auditor / 123456
+    </div>
+</section>
+{% endblock %}

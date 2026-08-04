@@ -1,0 +1,23 @@
+GUION PARA EL VIDEO DE NAVEGACIÓN
+
+Duración recomendada: 2–4 minutos.
+
+1. Mostrar la pantalla de inicio de sesión.
+2. Entrar como Administrador:
+   usuario: admin
+   contraseña: admin123
+3. Mostrar el catálogo.
+4. Crear un producto de ejemplo:
+   Nombre: Camiseta Nica
+   Descripción: Camiseta de producción local
+   Precio: 350
+   Stock: 10
+5. Mostrar que aparece en el catálogo.
+6. Ir a Auditoría y mostrar el registro.
+7. Cerrar sesión.
+8. Entrar como Auditor:
+   usuario: auditor
+   contraseña: 123456
+9. Mostrar que puede consultar auditoría.
+10. Explicar brevemente que el sistema tiene tres roles y permisos diferentes.
+11. Finalizar mostrando el repositorio de GitHub.

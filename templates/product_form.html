@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-card">
+    <h1>Nuevo producto</h1>
+    <form method="post">
+        <label>Nombre del producto</label>
+        <input name="name" required>
+
+        <label>Descripción</label>
+        <textarea name="description" rows="4"></textarea>
+
+        <label>Precio (C$)</label>
+        <input type="number" name="price" min="0" step="0.01" required>
+
+        <label>Stock</label>
+        <input type="number" name="stock" min="0" value="0" required>
+
+        <button type="submit">Guardar producto</button>
+        <a class="cancel" href="{{ url_for('dashboard') }}">Cancelar</a>
+    </form>
+</section>
+{% endblock %}
