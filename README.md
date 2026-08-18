@@ -1,10 +1,10 @@
-# EmprendeNica — MVP
+# S/V Nic — MVP
 
 Sistema web MVP para ayudar a pequeños emprendedores a organizar y mostrar sus productos en un catálogo sencillo.
 
 ## 1. Problema
 
-Muchos emprendedores tienen productos de calidad, pero les cuesta llegar a más clientes porque vender únicamente mediante redes sociales puede resultar desordenado. EmprendeNica centraliza un catálogo básico con productos, precios y stock.
+Muchos emprendedores tienen productos de calidad, pero les cuesta llegar a más clientes porque vender únicamente mediante redes sociales puede resultar desordenado. S/V Nic centraliza un catálogo básico con productos, precios y stock.
 
 ## 2. Tecnologías utilizadas
 

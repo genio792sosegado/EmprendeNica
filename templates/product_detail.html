@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ product['name'] }}</h1>
+
+<p>
+    {{ product['description'] or 'Sin descripción' }}
+</p>
+
+<h2>
+    C$ {{ "%.2f"|format(product['price']) }}
+</h2>
+
+<p>
+    Stock: {{ product['stock'] }}
+</p>
+
+<p>
+    Vendedor: {{ product['seller'] }}
+</p>
+
+<a href="{{ url_for('dashboard') }}">
+    ← Volver al catálogo
+</a>
+
+{% endblock %}

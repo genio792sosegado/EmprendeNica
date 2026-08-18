@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="heading">
+    <div>
+        <h1>Mi carrito</h1>
+        <p>Revisa los productos que deseas comprar.</p>
+    </div>
+
+    <a class="button" href="{{ url_for('dashboard') }}">
+        ← Seguir comprando
+    </a>
+</div>
+
+
+{% if products %}
+
+<div class="grid">
+
+    {% for item in products %}
+
+    <article class="product">
+
+        <div class="product-icon">
+            🛍️
+        </div>
+
+        <h3>
+            {{ item.product['name'] }}
+        </h3>
+
+        <p>
+            {{ item.product['description'] or 'Sin descripción' }}
+        </p>
+
+        <strong>
+            C$ {{ "%.2f"|format(item.product['price']) }}
+        </strong>
+
+<div class="quantity-controls">
+
+    <form method="post"
+          action="{{ url_for('cart_update', product_id=item.product['id'], action='decrease') }}">
+        <button type="submit">−</button>
+    </form>
+
+    <span>
+        {{ item.quantity }}
+    </span>
+
+    <form method="post"
+          action="{{ url_for('cart_update', product_id=item.product['id'], action='increase') }}">
+        <button type="submit">+</button>
+    </form>
+
+</div>
+
+        <small>
+            Subtotal:
+            C$ {{ "%.2f"|format(item.subtotal) }}
+        </small>
+
+        <small>
+            Vendedor: {{ item.product['seller'] }}
+        </small>
+<form method="post"
+      action="{{ url_for('cart_remove', product_id=item.product['id']) }}">
+    <button type="submit" class="danger-btn">
+        🗑️ Eliminar
+    </button>
+</form>
+    </article>
+
+    {% endfor %}
+
+</div>
+
+
+<div class="cart-total">
+
+    <h2>
+        Total:
+        C$ {{ "%.2f"|format(total) }}
+    </h2>
+
+    <a class="button" href="{{ url_for('checkout') }}">
+    Continuar con la compra
+    </a>
+
+</div>
+
+
+{% else %}
+
+<div class="empty">
+
+    <h2>Tu carrito está vacío 🛒</h2>
+
+    <p>
+        Explora los productos de nuestros emprendimientos locales.
+    </p>
+
+    <a class="button" href="{{ url_for('dashboard') }}">
+        Explorar productos
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

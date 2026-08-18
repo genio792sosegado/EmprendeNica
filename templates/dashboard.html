@@ -1,31 +1,164 @@
 {% extends "base.html" %}
 {% block content %}
+
+<div class="hero"> <div> <span class="eyebrow">EMPRENDIMIENTOS LOCALES</span>
+
+    <h1>
+        Compra y descubre productos
+        hechos en Nicaragua 🇳🇮
+    </h1>
+
+    <p>
+        Encuentra productos de emprendedores locales
+        en un solo lugar.
+    </p>
+</div>
+
+{% if session.get('role') in ['Administrador', 'Usuario'] %}
+<a class="button" href="{{ url_for('new_product') }}">
+    + Publicar producto
+</a>
+{% endif %}
+
+</div>
+
+<div class="search-box">
+
+<input
+    type="text"
+    placeholder="Buscar productos, servicios y más..."
+>
+
+<button>
+    Buscar
+</button>
+
+</div>
+
+<div class="categories">
+
+<div class="category">
+    🏠
+    <span>Hogar</span>
+</div>
+
+<div class="category">
+    👕
+    <span>Moda</span>
+</div>
+
+<div class="category">
+    💻
+    <span>Tecnología</span>
+</div>
+
+<div class="category">
+    🍔
+    <span>Alimentos</span>
+</div>
+
+<div class="category">
+    📚
+    <span>Educación</span>
+</div>
+
+<div class="category">
+    💚
+    <span>Salud</span>
+</div>
+
+</div>
+
 <div class="heading">
-    <div>
-        <h1>Catálogo de productos</h1>
-        <p>Administra y consulta productos de emprendimientos locales.</p>
-    </div>
-    {% if session.get('role') in ['Administrador', 'Usuario'] %}
-    <a class="button" href="{{ url_for('new_product') }}">+ Agregar producto</a>
-    {% endif %}
+
+<div>
+    <h2>Productos destacados</h2>
+
+    <p>
+        Descubre productos de emprendedores nicaragüenses.
+    </p>
+</div>
+
 </div>
 
 <div class="grid">
+
 {% for p in products %}
+
 <article class="product">
-    <div class="product-icon">🛍️</div>
-    <h3>{{ p['name'] }}</h3>
-    <p>{{ p['description'] or 'Sin descripción' }}</p>
-    <strong>C$ {{ "%.2f"|format(p['price']) }}</strong>
-    <small>Stock: {{ p['stock'] }} · Vendedor: {{ p['seller'] }}</small>
-    {% if session.get('role') == 'Administrador' or p['seller'] == session.get('name') %}
-    <form method="post" action="{{ url_for('delete_product', product_id=p['id']) }}">
-        <button class="danger-btn" onclick="return confirm('¿Eliminar producto?')">Eliminar</button>
-    </form>
-    {% endif %}
-</article>
-{% else %}
-<div class="empty">Todavía no hay productos. Agrega el primero.</div>
-{% endfor %}
+
+<div class="product-icon">
+    🪑
 </div>
+
+<div class="product-content">
+
+    <small class="category-name">
+        Producto local
+    </small>
+
+    <h3>
+        {{ p['name'] }}
+    </h3>
+
+    <p>
+        {{ p['description'] or 'Sin descripción' }}
+    </p>
+
+    <div class="rating">
+        ★★★★★
+    </div>
+
+    <strong>
+        C$ {{ "%.2f"|format(p['price']) }}
+    </strong>
+
+    <small>
+        Stock: {{ p['stock'] }}
+    </small>
+
+    <small>
+        Vendedor: {{ p['seller'] }}
+    </small>
+
+    <div class="product-actions">
+
+        <a
+            class="button"
+            href="{{ url_for('product_detail', product_id=p['id']) }}"
+        >
+            Ver detalle
+        </a>
+
+        <form
+            method="post"
+            action="{{ url_for('cart_add', product_id=p['id']) }}"
+        >
+            <button type="submit">
+                Comprar
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+</article>
+
+{% else %}
+
+<div class="empty">
+
+<h3>No hay productos todavía</h3>
+
+<p>
+    Agrega el primer producto de S/V Nica.
+</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
 {% endblock %}

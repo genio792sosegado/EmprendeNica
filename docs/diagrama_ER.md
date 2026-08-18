@@ -1,4 +1,4 @@
-# Diagrama ER — EmprendeNica
+# Diagrama ER — S/V NIc
 
 ```mermaid
 erDiagram

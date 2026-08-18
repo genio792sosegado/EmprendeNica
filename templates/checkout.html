@@ -1,0 +1,64 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+
+<div class="heading">
+    <div>
+        <h1>Resumen de compra</h1>
+        <p>Revisa tu pedido antes de continuar.</p>
+    </div>
+
+    <a class="button" href="{{ url_for('cart') }}">
+        ← Volver al carrito
+    </a>
+</div>
+
+{% for item in products %}
+
+<article class="product">
+
+    <div class="product-icon">
+        🛍️
+    </div>
+
+    <h3>
+        {{ item.product['name'] }}
+    </h3>
+
+    <p>
+        Precio:
+        C$ {{ "%.2f"|format(item.product['price']) }}
+    </p>
+
+    <p>
+        Cantidad:
+        {{ item.quantity }}
+    </p>
+
+    <strong>
+        Subtotal:
+        C$ {{ "%.2f"|format(item.subtotal) }}
+    </strong>
+
+    <small>
+        Vendedor:
+        {{ item.product['seller'] }}
+    </small>
+
+</article>
+
+{% endfor %}
+
+<div class="cart-total">
+
+    <h2>
+        Total de la compra:
+        C$ {{ "%.2f"|format(total) }}
+    </h2>
+
+   <a class="button" href="{{ url_for('order_details') }}">
+    Continuar
+   </a>
+</div>
+
+{% endblock %}

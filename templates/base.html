@@ -3,19 +3,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>EmprendeNica</title>
+    <title>S/V Nic</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 <header class="topbar">
-    <div class="brand">EmprendeNica</div>
+    <div class="brand">S/V Nic</div>
     {% if session.get('user_id') %}
     <nav>
         <a href="{{ url_for('dashboard') }}">Productos</a>
+        <a href="{{ url_for('cart') }}">🛒 Carrito</a>
         {% if session.get('role') in ['Administrador', 'Auditor'] %}
         <a href="{{ url_for('audit_view') }}">Auditoría</a>
         {% endif %}
-        <span class="user">{{ session.get('name') }} · {{ session.get('role') }}</span>
+        <span class="user">{{ session.get('name') }}</span>
         <a class="logout" href="{{ url_for('logout') }}">Salir</a>
     </nav>
     {% endif %}

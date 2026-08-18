@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="heading">
+    <div>
+        <h1>Datos del pedido</h1>
+        <p>Completa la información para continuar.</p>
+    </div>
+
+    <a class="button" href="{{ url_for('checkout') }}">
+        ← Volver al resumen
+    </a>
+</div>
+
+<div class="form-card">
+
+    <form method="post">
+
+        <label for="name">
+            Nombre completo
+        </label>
+
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Escribe tu nombre"
+            required
+        >
+
+        <label for="phone">
+            Número de teléfono
+        </label>
+
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Ej. 8888-8888"
+            required
+        >
+
+        <label for="address">
+            Dirección o ubicación de entrega
+        </label>
+
+        <textarea
+            id="address"
+            name="address"
+            rows="4"
+            placeholder="Indica dónde deseas recibir tu pedido"
+            required
+        ></textarea>
+
+        <label for="delivery">
+            Método de entrega
+        </label>
+
+        <select id="delivery" name="delivery" required>
+            <option value="">Selecciona una opción</option>
+            <option value="domicilio">Entrega a domicilio</option>
+            <option value="punto">Punto de encuentro</option>
+        </select>
+
+        <label for="notes">
+            Observaciones
+        </label>
+
+        <textarea
+            id="notes"
+            name="notes"
+            rows="3"
+            placeholder="Información adicional (opcional)"
+        ></textarea>
+
+        <button type="submit" class="button">
+            Confirmar pedido
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
